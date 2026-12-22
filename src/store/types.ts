@@ -129,7 +129,11 @@ export type EntryBody =
       appOwned?: { kind: 'notice' | 'header' };
       meta?: MessageMeta;
     }
-  | { type: 'ui'; kind: 'write-card' | 'handover' | 'notice' | 'download' | 'jev-decision'; data: unknown }
+  | {
+      type: 'ui';
+      kind: 'write-card' | 'handover' | 'notice' | 'download' | 'jev-decision' | 'run-status';
+      data: unknown;
+    }
   | { type: 'intent'; toolCallId: string; tool: string; args: unknown }
   | { type: 'context_edit'; targetId: string; replacement: string | null }
   | {
@@ -229,6 +233,8 @@ export interface RunRecord {
   pendingPrompt?: PendingPrompt;
   /** The run's model as the usage counts name it, kept so a run a restart ends still counts its model's outcome. */
   model?: RunModel;
+  /** Model selected for this run after any optional Jev routing. */
+  effective?: LivePair;
   startedAt: string;
   updatedAt: string;
 }

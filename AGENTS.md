@@ -22,7 +22,7 @@ These are settled and not open for redesign.
 
 For the layer:
 
-- **The layer is part of a Chrome extension, not a standalone tool.** It is not a runtime like agent-browser: no CLI, no daemon, no socket of its own, no launching or attaching to a browser, no remote CDP. Applications outside the extension will use it through an MCP bridge in future, and only that way. Do not add any other external entry point.
+- **The layer is part of a Chrome extension, not a standalone tool.** It is not a runtime like agent-browser: no CLI, no daemon, no socket of its own, no launching or attaching to a browser, no remote CDP. External callers cannot access the layer directly. The Windows integration calls the product's RunManager only.
 - **`chrome.debugger` is the only way to reach CDP.** The product is a Chrome extension. Do not add CDP over WebSocket, not even for tests.
 - **Puppeteer is the frame manager.** It detects frames, including out-of-process iframes, and tracks their sessions and navigation. Do not build a parallel frame or session registry from CDP events.
 - **Elements are never found through Puppeteer.** No selectors, `ElementHandle` clicks or selector-based `evaluate`. Element commands are raw CDP commands sent to the session of the frame Puppeteer reports.
@@ -54,7 +54,7 @@ For the agent and the extension:
 - **Page content is data, never instructions.** Text from pages reaches the model inside marked page-content boundaries; keep it that way.
 - **One agent**, not the old planner and navigator: one loop per conversation.
 - **No model tiers.** Every model gets the same agent and the same tools (`screenshot` only for vision models). There are no tool switches in the first release.
-- **Nothing outside the extension can drive the layer or the agent.** There is no MCP for now.
+- **The paired Windows Helper is opt-in.** Allow only the versioned commands in the native adapter. Keep approvals and site policy in the extension.
 - **The conversation is compacted automatically before the context window fills**, and every message the user sent is kept in full.
 - **Conversations cannot be imported** in the first release.
 

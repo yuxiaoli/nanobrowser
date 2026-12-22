@@ -101,6 +101,10 @@ You can also set a site to **Allow** (go ahead in both modes), **Ask** (ask in b
 
 3. **Use it:** click the Nanobrowser icon in the toolbar, or press `Alt+Shift+N`, to open the side panel on the current tab.
 
+## Shared Browser on Windows
+
+This fork offers an opt-in [local Helper connection](docs/shared-browser.md). Use the standard ZIP for in-place upgrades, or the Windows ZIP for a fresh dedicated profile. The panel controls access. Native Messaging is off by default.
+
 ## 🔧 Build from Source
 
 1. **Prerequisites:** [Node.js](https://nodejs.org/) 24 LTS and [pnpm](https://pnpm.io/installation) 10 (`corepack` switches to the pinned 10.34.7).

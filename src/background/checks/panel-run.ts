@@ -33,6 +33,17 @@ defineCheck({
     await sleep(600);
     const id = page.id!;
     const body = async () => (await panel(id, 'read')).body;
+    // A cold debugger attach can take longer than a fixed delay. Wait for this turn's actual
+    // request before testing steering or Stop, so the queued text belongs to the intended turn.
+    const duringReply = (text: string) =>
+      until(
+        async () => {
+          const requests = (await (await fetch('http://localhost:8787/__llm/requests')).json()) as unknown[];
+          return JSON.stringify(requests.at(-1) ?? null);
+        },
+        request => request.includes(text),
+        'model request',
+      );
     const report: Record<string, unknown> = {};
     try {
       // 1. Queue and steering: the second message waits while the first turn works, then reaches the model.
@@ -41,7 +52,7 @@ defineCheck({
         { text: 'Answered with the steering.' },
       ]);
       await panel(id, 'type-send', { text: 'Read the page' });
-      await sleep(300);
+      await duringReply('Read the page');
       await panel(id, 'type-send', { text: 'Also count the words' });
       report.queued = (await until(body, b => b.includes('Sent when the current action finishes'), 'queued')).includes(
         'Also count the words',
@@ -63,9 +74,13 @@ defineCheck({
       // 2. Stop: the queued message comes back to the composer.
       await scriptReplies([{ text: 'Slow', delayMs: 4000 }]);
       await panel(id, 'type-send', { text: 'Take your time' });
-      await sleep(300);
+      await duringReply('Take your time');
       await panel(id, 'type-send', { text: 'Then do this' });
-      await sleep(300);
+      await until(
+        body,
+        b => b.includes('Then do this') && b.includes('Sent when the current action finishes'),
+        'queued before Stop',
+      );
       await panel(id, 'click', { label: 'Stop' });
       report.returnedToComposer = await until(
         async () => (await panel(id, 'read')).input,
@@ -84,7 +99,7 @@ defineCheck({
       const status = async () => (await panel(id, 'read')).status;
       await scriptReplies([{ text: 'Slow again', delayMs: 4000 }, { text: 'Carried on after Stop.' }]);
       await panel(id, 'type-send', { text: 'Work on it' });
-      await sleep(400);
+      await duringReply('Work on it');
       const working = await panel(id, 'read');
       report.noTakeOver =
         (working.disabled?.includes('History') ?? false) &&

@@ -67,3 +67,9 @@ We may update this policy. Changes are published in the GitHub repository.
 Questions or concerns? Contact us at cws@felight.xyz.
 
 Last updated: October 2026
+
+## Optional Shared Browser integration in this fork
+
+Choosing Allow Helper authorizes the locally installed Shared Browser native host for this browser profile. Local processes able to use the paired client can read chat text, assistant replies, step summaries, model names and tab identifiers, change model selections and send or cancel tasks. The same browser policy and configured providers apply as in the panel. The bridge has no key, permission or approval commands. Treat local users and programs with access to the pairing directory as trusted. Terminal history and captured responses can contain sensitive text.
+
+A random local profile ID and an enable switch persist across launches. Session storage holds a per-session ID and connection state. Local storage retains up to 256 mutation receipts with request ID, parameter digest and small result or error. Chat entries keep run summaries to locate previous tasks. Disabling Helper closes the port. It does not delete conversations or stop tasks. Delete all data also clears the receipts.
