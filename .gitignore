@@ -14,3 +14,6 @@ coverage
 .nanobrowser
 # Measurement runs write raw data here
 fixtures/.results
+
+refs/*
+!refs/.repos.json

@@ -11,7 +11,8 @@ describe('manifest permission lists', () => {
     const product = permissionLists('product');
     expect([...OPTIONAL_PERMISSIONS].sort()).toEqual([...FOUR].sort());
     for (const p of FOUR) expect(product.permissions).not.toContain(p);
-    expect([...product.optional_permissions].sort()).toEqual([...FOUR].sort());
+    expect(product.permissions).not.toContain('nativeMessaging');
+    expect([...product.optional_permissions].sort()).toEqual([...FOUR, 'nativeMessaging'].sort());
   });
 
   it('the product requires scripting, for the page border, and does not ask for activeTab', () => {

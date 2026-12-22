@@ -1,5 +1,7 @@
 // The product's wiring in the service worker. Listener registration stays synchronous at worker start.
 import './panel';
+import { listenForHelper } from './native-bridge';
+import { createDispatch } from './shared-browser';
 import { addFirstShortcuts } from './first-run';
 import { listenForPanels } from './panel-port';
 import { RunManager } from './run-manager';
@@ -45,7 +47,9 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, reply) => {
   return true;
 });
 chrome.alarms?.onAlarm.addListener(() => undefined);
-void runManager.restore().catch(error => console.error('[runs] restore failed', error));
+const restored = runManager.restore();
+listenForHelper(createDispatch(runManager, restored));
+void restored.catch(error => console.error('[runs] restore failed', error));
 // An update from the old Nanobrowser: its data is moved on the first start that finds it, whenever that comes.
 void upgradeFromOldVersion().catch(error => console.error('[upgrade] move failed', error));
 // Analytics waits for that move, then applies the old version's choice once; nothing is sent before.

@@ -1,6 +1,7 @@
 // The extension's Chrome permissions, for the build config, the worker, the pages and the checks.
 //
-// Four permissions are optional in the product: each adds an install warning the old Nanobrowser did not have, and
+// Native Messaging is requested separately, only by the Helper control in the side panel.
+// Four other permissions are optional in the product: each adds an install warning the old Nanobrowser did not have, and
 // Chrome turns an extension off after an update that adds a warning until the user accepts it. Each feature that uses
 // one works with less until the user allows it with a click. The autorun build keeps the four required, so the checks
 // that save files or group tabs run without a click.
@@ -37,6 +38,6 @@ export interface PermissionLists {
 /** The manifest's two lists: the product asks for the four when the user allows them, the autorun build at install. */
 export function permissionLists(build: 'product' | 'autorun'): PermissionLists {
   return build === 'product'
-    ? { permissions: [...REQUIRED_PERMISSIONS], optional_permissions: [...OPTIONAL_PERMISSIONS] }
+    ? { permissions: [...REQUIRED_PERMISSIONS], optional_permissions: [...OPTIONAL_PERMISSIONS, 'nativeMessaging'] }
     : { permissions: [...REQUIRED_PERMISSIONS, ...OPTIONAL_PERMISSIONS], optional_permissions: [] };
 }

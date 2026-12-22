@@ -1,0 +1,22 @@
+{
+  "repos": [
+    {
+      "name": "shared-browser",
+      "gitUrl": "https://github.com/yuxiaoli/shared-browser.git",
+      "path": "../../../python/shared-browser",
+      "timestamp": "2026-12-22T17:32:50Z"
+    },
+    {
+      "name": "nanobrowser",
+      "gitUrl": "https://github.com/nanobrowser/nanobrowser.git",
+      "path": "",
+      "timestamp": "2026-12-22T17:32:50Z"
+    },
+    {
+      "name": "agent-workspace",
+      "gitUrl": "https://github.com/yuxiaoli/agent-workspace.git",
+      "path": "../../../python/agent-workspace",
+      "timestamp": "2026-12-22T17:32:50Z"
+    }
+  ]
+}

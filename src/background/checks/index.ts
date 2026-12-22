@@ -8,6 +8,7 @@ import './jev-settings';
 import './jev-loop';
 import './providers-test';
 import './panel-chat';
+import './shared-browser';
 import './panel-history';
 import './panel-cards';
 import './panel-tabs';
