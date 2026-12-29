@@ -12,6 +12,7 @@ const autorun = !!process.env.WXT_AUTORUN_URL;
 const productPermissions = !autorun || !!process.env.WXT_PRODUCT_PERMISSIONS;
 // A separate, explicit first-install package. Normal builds keep Native Messaging optional on upgrade.
 const windowsBridge = !autorun && process.env.WXT_WINDOWS_BRIDGE === '1';
+const candidate = process.env.WXT_NANO_CANDIDATE === '1';
 const permissions = permissionLists(productPermissions ? 'product' : 'autorun');
 if (windowsBridge) {
   permissions.optional_permissions = permissions.optional_permissions.filter(p => p !== 'nativeMessaging');
@@ -31,6 +32,7 @@ export default defineConfig({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
+    ...(candidate ? { version_name: '0.3.2 candidate' } : {}),
     minimum_chrome_version: '125',
     host_permissions: ['<all_urls>'],
     ...permissions,
@@ -43,9 +45,11 @@ export default defineConfig({
   },
   // `pnpm zip` packs dist/ into dist-zip/, outside the folder Chrome loads.
   zip: {
-    artifactTemplate: windowsBridge
-      ? '../dist-zip/{{name}}-{{version}}-windows.zip'
-      : '../dist-zip/{{name}}-{{version}}.zip',
+    artifactTemplate: candidate
+      ? '../dist-zip/{{name}}-{{version}}-candidate.zip'
+      : windowsBridge
+        ? '../dist-zip/{{name}}-{{version}}-windows.zip'
+        : '../dist-zip/{{name}}-{{version}}.zip',
     exclude: ['**/*.map'],
   },
   hooks: {

@@ -4,7 +4,7 @@
   "helper.waiting": "等待連線",
   "helper.connected": "已連線",
   "helper.incompatible": "版本不相容",
-  "helper.scope": "允許已配對的本機 Helper 讀取此設定檔的對話、選擇模型並啟動工作。原有網站規則及審核仍然有效。",
+  "helper.scope": "允許已配對的本機 Helper 讀取對話、管理供應商與模型、寫入或清除 API 金鑰並啟動工作。Helper 無法讀回金鑰。原有網站規則及審核仍然有效。",
   "helper.denied": "未授予權限。",
   "helper.allow": "允許 Helper",
   "helper.disable": "關閉 Helper",

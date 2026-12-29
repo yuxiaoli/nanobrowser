@@ -4,7 +4,7 @@
   "helper.waiting": "Ready",
   "helper.connected": "Connected",
   "helper.incompatible": "Update needed",
-  "helper.scope": "Allow the paired local Helper to read chats, select models and run tasks in this profile. Site rules and approvals still apply.",
+  "helper.scope": "Allow the paired local Helper to read chats, manage providers and models, replace or clear API keys and run tasks in this profile. It cannot read keys. Site rules and approvals still apply.",
   "helper.denied": "Permission was not granted.",
   "helper.allow": "Allow Helper",
   "helper.disable": "Disable Helper",

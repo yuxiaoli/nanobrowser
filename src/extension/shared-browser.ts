@@ -14,6 +14,7 @@ import {
 import { jevSettingsStorage } from '@src/store/jev';
 import { capabilityOf, findModel, providersStorage, settingsStorage } from '@src/store/settings';
 import type { Conversation, LivePair, RunRecord } from '@src/store/types';
+import { configurationWrites, providerConfiguration, tokenRequest } from './bridge-providers';
 import { livePair } from './models';
 import type { RunManager } from './run-manager';
 import {
@@ -171,6 +172,8 @@ async function launch(manager: RunManager, options: z.infer<typeof start> | z.in
 }
 
 async function execute(manager: RunManager, action: string, params: Record<string, unknown>) {
+  if (configurationWrites.has(action) || action === 'providers.list' || action === 'models.list')
+    return providerConfiguration(manager, action, params);
   switch (action) {
     case 'tabs.list': {
       const options = z.strictObject(pagination).parse(params);
@@ -188,16 +191,6 @@ async function execute(manager: RunManager, action: string, params: Record<strin
         ),
         options,
       );
-    }
-    case 'models.list': {
-      z.strictObject({}).parse(params);
-      const providers = (await providersStorage.get()).map(p => ({
-        provider: p.id,
-        name: p.name,
-        kind: p.kind,
-        models: p.models.map(m => ({ model: m.name, usable: !m.noToolCalling })),
-      }));
-      return { providers };
     }
     case 'models.current':
       return current(z.strictObject({ chat_id: name.optional() }).parse(params).chat_id);
@@ -278,7 +271,15 @@ async function receipts(): Promise<Receipt[]> {
   return ((await chrome.storage.local.get(RECEIPTS_KEY))[RECEIPTS_KEY] as Receipt[] | undefined) ?? [];
 }
 
-const mutations = new Set(['models.set', 'chat.new', 'chat.send', 'task.start', 'task.continue', 'task.cancel']);
+const mutations = new Set([
+  ...configurationWrites,
+  'models.set',
+  'chat.new',
+  'chat.send',
+  'task.start',
+  'task.continue',
+  'task.cancel',
+]);
 
 function safeError(error: unknown) {
   if (error instanceof BridgeError) return error;
@@ -326,6 +327,11 @@ export function createDispatch(manager: RunManager, restored: Promise<void> = Pr
   return async (action: string, params: Record<string, unknown>, requestId: string): Promise<unknown> => {
     try {
       await restored;
+      // Require the client's random nonce before computing any receipt digest, even on failure.
+      // Only the final digest is retained, never the nonce or an unsalted token fingerprint.
+      if (action === 'providers.token') params = tokenRequest.parse(params);
+      else if ('token' in params || 'nonce' in params)
+        throw new BridgeError('INVALID_ARGUMENT', 'Unexpected credential fields.');
       if (action === 'request.status') {
         const { id } = z.strictObject({ id: name }).parse(params);
         const record = (await receipts()).find(r => r.id === id);

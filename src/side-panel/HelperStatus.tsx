@@ -30,7 +30,7 @@ export function HelperStatus() {
         aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
         className="flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-nb-border/40">
-        <span className={`size-2 shrink-0 rounded-full ${active ? 'bg-emerald-500' : 'bg-zinc-400'}`} />
+        <span className={`size-2 shrink-0 rounded-full ${active ? 'bg-[#34c759]' : 'bg-zinc-400'}`} />
         <span className="truncate">Helper · {t(`helper.${status.state}`)}</span>
       </button>
       {expanded && (

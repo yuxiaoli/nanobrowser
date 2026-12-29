@@ -392,8 +392,9 @@ function ProviderItem({ provider }: { provider: ProviderConfig }) {
     );
   };
 
-  // The base URL as it was when its field was entered, to test again on leaving it changed.
+  // A live storage update while focused is not a user edit and must not initiate a network test.
   const urlAtFocus = useRef<string | null>(null);
+  const editedUrl = useRef<string | null>(null);
 
   const keyLabel = needsKey(provider) ? t('models.apiKey') : t('models.apiKeyOptional');
   const problems = provider.models.flatMap(m => {
@@ -469,17 +470,19 @@ function ProviderItem({ provider }: { provider: ProviderConfig }) {
               placeholder={info.baseUrl || 'http://localhost:8000/v1'}
               onChange={e => {
                 const baseUrl = e.target.value;
+                editedUrl.current = baseUrl;
                 void providersStorage.set(list => list.map(p => (p.id === provider.id ? withBaseUrl(p, baseUrl) : p)));
               }}
               onFocus={() => (urlAtFocus.current = provider.baseUrl ?? '')}
               onBlur={() => {
-                if (urlAtFocus.current !== null && urlAtFocus.current !== (provider.baseUrl ?? '')) {
+                if (editedUrl.current === (provider.baseUrl ?? '') && urlAtFocus.current !== editedUrl.current) {
                   runTests(
                     provider.models.map(m => m.name),
                     'add',
                   );
                 }
                 urlAtFocus.current = null;
+                editedUrl.current = null;
               }}
             />
           </Line>

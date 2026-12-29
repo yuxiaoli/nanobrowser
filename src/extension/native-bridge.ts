@@ -2,12 +2,22 @@
 import { bridgeStatus, BRIDGE_RETRY, BRIDGE_ENABLED } from '@src/ui/bridge-status';
 import type { BridgeStatus } from '@src/ui/bridge-status';
 
-const HOST = 'com.yuxiaoli.nanobrowser';
+const HOST =
+  import.meta.env.WXT_NANO_CANDIDATE === '1' ? 'com.yuxiaoli.nanobrowser.candidate' : 'com.yuxiaoli.nanobrowser';
 const PROFILE = 'nb.sharedBrowser.profile';
 const SESSION = 'nb.sharedBrowser.session';
 const capabilities = [
   'tabs.list',
+  'providers.list',
+  'providers.add',
+  'providers.update',
+  'providers.remove',
+  'providers.token',
+  'providers.clear-token',
   'models.list',
+  'models.add',
+  'models.update',
+  'models.remove',
   'models.current',
   'models.set',
   'chat.list',
