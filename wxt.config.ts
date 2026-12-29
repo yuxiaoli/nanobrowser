@@ -32,7 +32,7 @@ export default defineConfig({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
-    ...(candidate ? { version_name: '0.3.2 candidate' } : {}),
+    ...(candidate ? { version_name: '0.3.3 candidate' } : {}),
     minimum_chrome_version: '125',
     host_permissions: ['<all_urls>'],
     ...permissions,
@@ -50,7 +50,7 @@ export default defineConfig({
       : windowsBridge
         ? '../dist-zip/{{name}}-{{version}}-windows.zip'
         : '../dist-zip/{{name}}-{{version}}.zip',
-    exclude: ['**/*.map'],
+    exclude: ['**/*.map', '**/shared-browser-binding.json'],
   },
   hooks: {
     'zip:extension:start': () => mkdir('dist-zip', { recursive: true }).then(() => {}),

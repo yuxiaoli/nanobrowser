@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
+  readonly WXT_WINDOWS_BRIDGE?: string;
+  readonly WXT_NANO_CANDIDATE?: string;
   /** Set only for unattended development runs (fixtures/autorun.mjs). */
   readonly WXT_AUTORUN_URL?: string;
   /** The PostHog project key and host; a production build with both sends analytics there. */

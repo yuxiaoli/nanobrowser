@@ -11,6 +11,7 @@ import { KeyboardIcon } from '@src/ui/icons';
 import { LANGUAGE_NAMES, RESPONSE_LANGUAGES } from '@src/ui/language';
 import { ModeMenu } from '@src/ui/mode-menu';
 import { SettingsCard, SettingsRow } from './SettingsCard';
+import { HelperConnection } from './HelperConnection';
 
 /**
  * The `open-panel` command's key. Chrome keeps it on its own page (chrome://extensions/shortcuts), so it is read again
@@ -150,6 +151,7 @@ export function GeneralSection() {
           />
         </SettingsRow>
       </SettingsCard>
+      <HelperConnection />
       <KeyboardShortcut />
     </div>
   );

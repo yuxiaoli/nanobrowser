@@ -1,13 +1,30 @@
 # Local Shared Browser on Windows
 
-The Windows x64 Shared Browser Bridge 1.3.0-rc.1 package includes the Helper, the CLI and cmd2 clients, and the native host. This fork uses Native Messaging revision 1. No remote debugging, HTTP listener or MCP service is required.
+Nanobrowser 0.3.3 pairs with Windows x64 Shared Browser Bridge 1.3.0-rc.3. The package includes the Helper, the CLI and cmd2 clients, and the native host. This fork uses Native Messaging revision 1. No remote debugging, HTTP listener or MCP service is required.
 
 ## Choose an installation
 
-* Existing unpacked installs should keep their current folder, extension ID and profile. Back up the previous build, use the standard ZIP in the same directory, then reload the extension in the browser's Extensions page. Native Messaging remains optional. To roll back, restore the previous files there and reload. Uninstalling the extension or changing its ID can lose access to browser-managed data. A store installation has a different identity. This package does not import store data.
-* The separate Windows ZIP is for a new dedicated Chrome or Edge profile. Native Messaging is declared at install, which may add a browser permission warning. Only use this package for an explicit new installation. The local connection remains disabled until you choose Allow Helper. Use the same absolute unpacked path in both browsers if sharing one host registration.
+* **Standard ZIP** keeps Native Messaging optional. For an existing manual installation, back up the previous build and keep its absolute path, browser profile and extension ID. Replace the extension files and reload the original card on the Extensions page. To roll back, restore the previous files there and reload. Uninstalling the extension or changing its ID can lose access to browser-managed data. A store installation has a different identity. This package does not import store data.
+* **Windows ZIP** declares Native Messaging at install, which may add a browser permission warning. Use a dedicated Chrome or Edge profile. Only authorize an installation path trusted by every profile loading it. Each profile has its own switch and route. Preserve the binding file and absolute path when updating a bound installation.
 
-In Developer mode, Load unpacked, choose the extracted folder containing manifest.json and copy the 32-letter ID. Verify the ID in the panel. In PowerShell from the extracted Windows tools directory run
+In Developer mode, choose Load unpacked, select the folder containing manifest.json and copy the 32-letter extension ID. From the extracted Windows tools directory, run the commands for your package in PowerShell.
+
+### Windows installation with automatic connection
+
+Check the installer, local host and exact extension folder before authorizing access. The following command authorizes the local Helper to access chats, manage models and keys, and run tasks in profiles that use this installation.
+
+~~~powershell
+$id = Read-Host 'Nanobrowser extension ID'
+$dir = Read-Host 'Absolute path of the unpacked Windows extension'
+.\scripts\nanobrowser-host.ps1 -Action Register -ExtensionId $id -ExtensionDirectory $dir -AuthorizeAutoConnect
+.\bin\shared-browser-helper.exe start --local
+~~~
+
+If already loaded, reload the extension once on the Extensions page to pick up the binding. An installation bound before first load can connect on first startup. The worker checks the binding at startup and on every new native port. The side panel can stay closed. Opening the browser, restarting the worker or reloading the extension restores the connection. The host handles Helper restarts. A native port failure triggers up to three delayed retries.
+
+The installer writes `shared-browser-binding.json` beside manifest.json. It contains a format version, local host name, extension ID and public key. The extension checks a fresh nonce and signed messages in sequence on each port. An absent, malformed or mismatched binding keeps the Windows connection off. A previously bound profile refuses an unsigned manual connection. Reauthorize using the trusted installer and reload to repair a binding.
+
+### Standard installation with manual permission
 
 ~~~powershell
 $id = Read-Host 'Nanobrowser extension ID'
@@ -15,7 +32,7 @@ $id = Read-Host 'Nanobrowser extension ID'
 .\bin\shared-browser-helper.exe start --local
 ~~~
 
-Open the side panel on a regular web page with Alt+Shift+N. Click **Disconnected from Helper**, then **Allow Helper**. Approve the optional browser permission on a standard build. The indicator shows **Connected to Helper** after the CLI connects and **Disconnected from Helper** after a disconnect. Open it to check why the connection is inactive. **Waiting for connection** means the browser owns a parked host. If the host was installed later, use Retry. In another terminal run
+Open **Settings → General → Shared Browser**, turn on **Helper connection** and approve the optional permission. In another terminal run
 
 ~~~powershell
 .\bin\shared-browser.exe nanobrowser profiles --json
@@ -24,7 +41,11 @@ Open the side panel on a regular web page with Alt+Shift+N. Click **Disconnected
 .\bin\shared-browser.exe nanobrowser tabs list --json
 ~~~
 
-Select by profile UUID, then pin the session and numeric tab ID. The Helper checks a fresh challenge including version, extension ID and route. Profile identity lives in local storage. Session identity survives worker suspension and changes on browser restart. Reopen the panel after a worker or host failure and reconnect. Disconnect parks the host. Disable Helper closes the port. Revoke the registration with the same script and -Action Unregister. No browser starts on a status read.
+### Status and control
+
+Select by profile UUID, then pin the session and numeric tab ID. The Helper checks a fresh challenge including version, extension ID and route. Profile identity lives in local storage. Session identity survives worker suspension and changes on browser restart. No browser starts on a status read.
+
+The side panel shows **Connected to Helper** or **Disconnected from Helper**. Click the indicator to see identifiers and the reason for an inactive connection. **Waiting for connection** means the extension is waiting for the local handshake. In either package, turning off **Helper connection** under **Settings → General → Shared Browser** closes the port and prevents automatic reconnection for that profile, including after a browser restart. A previous explicit off choice takes precedence over installer authorization. Use Retry in Settings after fixing an unavailable host. To revoke the host registration, use the same script with -Action Unregister.
 
 ## Scope and persistence
 
