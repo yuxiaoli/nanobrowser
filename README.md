@@ -103,7 +103,7 @@ You can also set a site to **Allow** (go ahead in both modes), **Ask** (ask in b
 
 ## Shared Browser on Windows
 
-This fork offers an opt-in [local Helper connection](docs/shared-browser.md). Use the standard ZIP for in-place upgrades, or the Windows ZIP for a fresh dedicated profile. The panel controls access. Native Messaging is off by default.
+This fork offers an opt-in [local Helper connection](docs/shared-browser.md). Use the standard ZIP for in-place upgrades. A dedicated Windows installation can reconnect automatically after explicit installer authorization. Manage the connection for each profile in Settings → General → Shared Browser. The side panel shows connection status.
 
 ## 🔧 Build from Source
 
