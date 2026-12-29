@@ -15,7 +15,7 @@ $id = Read-Host 'Nanobrowser extension ID'
 .\bin\shared-browser-helper.exe start --local
 ~~~
 
-Open the side panel on a regular web page with Alt+Shift+N. Click Helper, then Allow Helper. Approve the optional browser permission on a standard build. The Ready indicator means the browser owns a parked host. If the host was installed later, use Retry. In another terminal run
+Open the side panel on a regular web page with Alt+Shift+N. Click **Disconnected from Helper**, then **Allow Helper**. Approve the optional browser permission on a standard build. The indicator shows **Connected to Helper** after the CLI connects and **Disconnected from Helper** after a disconnect. Open it to check why the connection is inactive. **Waiting for connection** means the browser owns a parked host. If the host was installed later, use Retry. In another terminal run
 
 ~~~powershell
 .\bin\shared-browser.exe nanobrowser profiles --json
